@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - Web 应用{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+            <div class="card text-center p-5">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <i class="fas fa-shield-alt text-primary" style="font-size: 80px;"></i>
+                    </div>
+                    <h1 class="display-4 mb-3">欢迎来到 Web 应用</h1>
+                    <p class="lead text-muted mb-4">
+                        这是一个功能完整的 Web 应用示例，包含用户注册、登录认证、
+                        会话管理和权限控制功能。
+                    </p>
+                    <hr class="my-4">
+                    
+                    {% if 'username' in session %}
+                    <div class="mb-4">
+                        <p class="mb-2">
+                            <i class="fas fa-user-circle text-success me-2" style="font-size: 24px;"></i>
+                            当前已登录为：<strong>{{ session.get('name', session['username']) }}</strong>
+                        </p>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg me-2">
+                            <i class="fas fa-tachometer-alt me-2"></i>进入仪表盘
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="d-grid gap-3">
+                                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>立即登录
+                                </a>
+                                <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>注册新账号
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- 功能特点 -->
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <i class="fas fa-user-lock text-primary mb-3" style="font-size: 40px;"></i>
+                        <h5>用户认证</h5>
+                        <p class="text-muted">安全的密码哈希存储，会话管理，登录状态保持</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <i class="fas fa-shield-alt text-primary mb-3" style="font-size: 40px;"></i>
+                        <h5>权限控制</h5>
+                        <p class="text-muted">基于角色的访问控制，管理员和普通用户不同权限</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <i class="fas fa-mobile-alt text-primary mb-3" style="font-size: 40px;"></i>
+                        <h5>响应式设计</h5>
+                        <p class="text-muted">基于 Bootstrap 5，完美适配桌面和移动设备</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .navbar-user span {
+            color: #555;
+            font-weight: 500;
+        }
+        .btn-logout {
+            padding: 8px 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        .btn-logout:hover {
+            background: #c0392b;
+        }
+        .container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .welcome-card {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .welcome-card h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .welcome-card p {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .user-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .user-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .user-info strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">🌟 Flask App</div>
+        <div class="navbar-user">
+            <span>👋 {{ current_user.username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">退出登录</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-card">
+            <div class="welcome-icon">🎉</div>
+            <h1>欢迎回来，{{ current_user.username }}！</h1>
+            <p>您已成功登录 Flask Web 应用。这是一个使用 Flask-Login 实现的简单登录系统示例。</p>
+            
+            <div class="user-info">
+                <p><strong>用户名：</strong>{{ current_user.username }}</p>
+                <p><strong>用户 ID：</strong>{{ current_user.id }}</p>
+                <p><strong>登录状态：</strong>✅ 已登录</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
